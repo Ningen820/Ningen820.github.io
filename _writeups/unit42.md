@@ -5,6 +5,7 @@ name: "Unit42"
 category: "DFIR"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Windows"
 reading_time: 10
 date: "2026-10-22 19:45:35 -04:00"
 image: "/assets/images/writeups/unit42/unit42.png"

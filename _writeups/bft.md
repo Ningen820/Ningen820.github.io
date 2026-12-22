@@ -5,6 +5,7 @@ name: "BFT"
 category: "DFIR"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Windows"
 reading_time: 10
 date: "2026-10-20 17:28:23 -04:00"
 image: "/assets/images/writeups/bft/bft.png"

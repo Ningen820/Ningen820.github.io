@@ -5,6 +5,7 @@ name: "PhishNet"
 category: "SOC"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Windows"
 reading_time: 10
 date: "2026-10-25 17:26:56 -04:00"
 image: "/assets/images/writeups/phishnet/phishnet.png"

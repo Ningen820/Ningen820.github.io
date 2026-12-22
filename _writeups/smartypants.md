@@ -5,6 +5,7 @@ name: "SmartyPants"
 category: "DFIR"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Windows"
 reading_time: 8
 date: "2026-11-08 16:54:28 -05:00"
 image: "/assets/images/writeups/smartypants/smartypants.png"

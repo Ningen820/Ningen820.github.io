@@ -5,6 +5,7 @@ name: "Campfire-1"
 category: "DFIR"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Windows"
 reading_time: 7
 date: "2026-11-10 01:22:56 -05:00"
 image: "/assets/images/writeups/campfire1/campfire1.png"

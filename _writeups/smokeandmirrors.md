@@ -5,6 +5,7 @@ name: "Smoke and Mirrors"
 category: "DFIR"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Windows"
 reading_time: 5
 date: "2026-11-06 00:03:10 -05:00"
 image: "/assets/images/writeups/smokeandmirrors/smokeandmirrors.png"

@@ -5,6 +5,7 @@ name: "MangoBleed"
 category: "DFIR"
 difficulty: "Very Easy"
 platform: "HTB"
+os: "Linux"
 reading_time: 12
 date: "2026-11-02 20:12:18 -05:00"
 image: "/assets/images/writeups/mangobleed/mangobleed.png"
