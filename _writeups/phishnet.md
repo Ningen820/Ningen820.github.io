@@ -21,7 +21,6 @@ summary: |
 cards:
   card1:
     terminal_title: "email.eml"
-    question: "qwe3f4gt"
     terminal_code1: "cat -n logs/email.eml"
     terminal_output1: |-
       1  Return-Path: <finance@business-finance.com>
