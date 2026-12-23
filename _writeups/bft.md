@@ -97,9 +97,9 @@ cards:
 notes:
   - |
     T1566.001 – Spearphishing Attachment: Delivery of a malicious file through an email-based phishing attack.
-  - |  
+  - |
     T1204.002 – Malicious File: A victim executes a malicious file disguised as a legitimate invoice.
-  - |  
+  - |
     T1059.003 – Windows Command Shell: Execution of malicious commands through a Windows batch file.
 ---
 {% include writeup-data.html %}

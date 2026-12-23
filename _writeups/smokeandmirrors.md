@@ -9,7 +9,7 @@ os: "Windows"
 reading_time: 5
 date: "2026-11-06 00:03:10 -05:00"
 image: "/assets/images/writeups/smokeandmirrors/smokeandmirrors.png"
-descrption: "An in-depth investigation of the Smoke And Mirrors sherlock from HackTheBox (HTB)"
+description: "An in-depth investigation of the Smoke And Mirrors sherlock from HackTheBox (HTB)"
 
 #stuff
 summary: "Byte Doctor Reyes is investigating a stealthy post-breach attack where several expected security logs and Windows Defender alerts appear to be missing. He suspects the attacker employed defense evasion techniques to disable or manipulate security controls, significantly complicating detection efforts.\n\nUsing the exported event logs, your objective is to uncover how the attacker compromised the system's defenses to remain undetected."

@@ -9,7 +9,7 @@ os: "Windows"
 reading_time: 7
 date: "2026-11-10 01:22:56 -05:00"
 image: "/assets/images/writeups/campfire1/campfire1.png"
-descrption: "An in-depth investigation of the Campfire-1 sherlock from HackTheBox (HTB)"
+description: "An in-depth investigation of the Campfire-1 sherlock from HackTheBox (HTB)"
 
 #stuff
 summary: "Alonzo Spotted Weird files on his computer and informed the newly assembled SOC Team. Assessing the situation it is believed a Kerberoasting attack may have occurred in the network. It is your job to confirm the findings by analyzing the provided evidence.\n\nYou are provided with:\n\n1- Security Logs from the Domain Controller\n\n2- PowerShell-Operational Logs from the affected workstation\n\n3- Prefetch Files from the affected workstation"
