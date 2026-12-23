@@ -7,7 +7,7 @@ difficulty: "Easy"
 platform: "HTB"
 os: "Windows"
 reading_time: 10
-date: "2026-12-22 22:34:10 -05:00"
+date: "2026-12-23 22:34:10 -05:00"
 image: "/assets/images/writeups/camouflage/camouflage.png"
 description: "An in-depth investigation of the CAMouflage sherlock from HackTheBox (HTB)"
 
@@ -18,27 +18,27 @@ summary: "A newly launched campaign has been detected targeting multiple users u
 overview_title: "Blind Analysis"
 overview:
   - |
-    Since the attack has something to do with cracked applications, I thought that we could find important stuff in the user's downloads history. I first started by going to the CAMouflage folder and renaming the C folder to logs, then i ran the command `kape --module !ezparser --msource logs --mdest outputs`. Then I navigated to outputs\SQLDatabases and opened the browsing history and the downloads csv files in TimelineExplorer. We can see that the user was looking for **masterCam x9 full crack**. In the chromium_downloads csv, we can see that the user downloaded a zip file called **Download Mastercam X9 Full Crack Pc.7z**. After correlating this info with the sherlock's overview saying a campaign is utilizing cracked applications, I decided that this had to be part of the attack.
+    Since the attack has something to do with cracked applications, I thought that we could find important stuff in the user's downloads history. I first started by going to the CAMouflage folder and renaming the C folder to logs, then i ran the command `kape --module !ezparser --msource logs --mdest outputs`. Then I navigated to outputs\SQLDatabases and opened the browsing history and the downloads csv files in TimelineExplorer. We can see that the user was looking for masterCam x9 full crack. In the chromium_downloads csv, we can see that the user downloaded a zip file called **Download Mastercam X9 Full Crack Pc.7z**. After correlating this info with the sherlock's overview saying a campaign is utilizing cracked applications, I decided that this had to be part of the attack.
   - |
-    I opened the MFT.csv file and tried looking for the zip the user downloaded to see if there were any other files extracted other than the application. The only thing I saw was the prefetch file of the mastercam application which told us that the user probably deleted the archive and the executable. SO I decided to look through usnjournal.csv. I looked for mastercam by filtering for the name and saw that the executable was created at 18:33:58 (likely by extraction) so I decided to filter for other file creates around that timeframe for any other dropped files but there was none, then I thought that the files being dropped for persistence and the overall attack probably started after the user executed the application. And since I remembered seeing the prefetch of the application before, I knew that the file was executed atleast once. So I opened the prefetch.csv file and looked up mastercam. I saw that it was executed twice, the first time was on 18:34:19 and the second time on 18:35:47. Then I checked its Files Loaded coloumn and found ~10 files whose extension is wp5 and also I found cmd.exe meaning some code probably ran. Then I checked mft.csv and saw that all those files were created at the exact same time, about 6 seconds after the application was first executed. And after some time we see a file called mysql.wp5.bat being created and interestingly, it has the same **exact number of bytes as mysql.wp5 (a file likely dropped by mastercam).** After seeing that, **I assumed that mastercam ran some batch code to duplicate mysql.wp5 and rename the duplicated file to mysql.wp5.bat and then execute it using command prompt. After checking the Files Loaded coloumn of cmd.exe, I saw mysql.wp5.bat, meaning that the batch file was loaded by command prompt. After that, the next thing we see being created in mft.csv is tasklist.pf, findstr.pf, multiple files at the exact second, extrac32.pf, moscow.com, and choice.pf. So then I decided to look at the code of mysql.wp5.bat. The files we were given did not contain the bat file, but since it has the same exact amount of bytes as mysql.wp5, I thought that it was a duplicate of it and that the code was probably the same. I was right!!!
+    I opened the MFT.csv file and tried looking for the zip the user downloaded to see if there were any other files extracted other than the application. The only thing I saw was the prefetch file of the mastercam application which told us that the user probably deleted the archive and the executable. SO I decided to look through usnjournal.csv. I looked for mastercam by filtering for the name and saw that the executable was created at 18:33:58 (likely by extraction) so I decided to filter for other file creates around that timeframe for any other dropped files but there was none, then I thought that the files being dropped for persistence and the overall attack probably started after the user executed the application. And since I remembered seeing the prefetch of the application before, I knew that the file was executed atleast once. So I opened the prefetch.csv file and looked up mastercam. I saw that it was executed twice, the first time was on 18:34:19 and the second time on 18:35:47. Then I checked its Files Loaded coloumn and found ~10 files whose extension is wp5 and also I found cmd.exe meaning some code probably ran. Then I checked mft.csv and saw that all those files were created at the exact same time, about 6 seconds after the application was first executed. And after some time we see a file called mysql.wp5.bat being created and interestingly, it has the same **exact number of bytes as mysql.wp5 (a file likely dropped by mastercam).** After seeing that, I assumed that mastercam ran some batch code to duplicate mysql.wp5 and rename the duplicated file to mysql.wp5.bat and then execute it using command prompt. After checking the Files Loaded coloumn of cmd.exe, I saw mysql.wp5.bat, meaning that the batch file was loaded by command prompt. After that, the next thing we see being created in mft.csv is tasklist.pf, findstr.pf, multiple files at the exact second, extrac32.pf, moscow.com, and choice.pf. So then I decided to look at the code of mysql.wp5.bat. The files we were given did not contain the bat file, but since it has the same exact amount of bytes as mysql.wp5, I thought that it was a duplicate of it and that the code was probably the same. The bat file seemed to be obfuscated and filled with useless stuff, so I started deobfuscating it. 
 
-      THIS WHOULD BE A NEW PARAGRAPH
   - |
-    The bat file seemed to be obfuscated and filled with useless stuff, so I started deobfuscating it. `**My results can be found below**`. `This is the simplified explanation of the code: looks for keywords related to antivirus applications, creates a folder called 448887, play.wp5 was extracted using this command /Y Play.wp5 \*.\*, moscow.com was created under 448887 by copying multiple files, k.a3x was created by copying the wp5 files, moscow.com is executed and k.a3x is passed as an arguement`.
+    This is the simplified explanation of the code: it looks for keywords related to antivirus applications, creates a folder called 448887, play.wp5 was extracted using this command /Y Play.wp5 *.*, moscow.com was created under 448887 by copying multiple files, k.a3x was created by copying the wp5 files, moscow.com is executed and k.a3x is passed as an arguement. Below is my findings and also the results of my deobfuscation
 
 #stuff
 side_notes:
   - |
-    Text
+    Mastercam x9 executed at 18:34:19, creates multiple wp5 files, and runs command prompt which was likely the cause of the bat creation.
   - |
-    Text
+    mysql.wp5.bat looks for antivirus related applications, extracts play.wp5, creates a folder called 448887, creates moscow.com by copying the files dropped by mastercam, creates k.a3x by copying the files extracted from play.wp5.
   - |
-    Text
+    mysql.wp5.bat runs moscow.com and passes k.a3x as an argument
 
 #stuff
 cards:
   card1:
-    terminal_title: "Text"
+    terminal_title: "Deobfuscation"
+    terminal_label: "Cmd"
     terminal_code1: "type deobfuscated_mysql.wp5.bat"
     terminal_output1: |-
       set Ten=5 & set Ballet=X & set Adventures=n & set Subsection=m & set Focusing=B & set Loaded=F & set Municipal=P & set Of=x & set Wide=c & set Letting=y & set Closest=9 & set Stopping=o & set Generation=K & set Tent=z & set Fastest=w & set Wow=1 & set Attending=g & set Climb=h & set Yu=C & set Warranty=2 & set Expired=8 & set Warranties=V & set Climate=d & set Dropped=U & set Launch=H & set Decor=O & set Data=W & set Unsigned=/ & set Interactive=6 & set Digit=L & set Taylor=k & set Washington=f & set Minimum=b & set Assured=. & set Tu=3
