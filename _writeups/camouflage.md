@@ -1,18 +1,18 @@
 ---
 layout: writeup
-title: "CAMouflage — HTB Sherlock Writeup"
+title: "CAMouflage â€” HTB Sherlock Writeup"
 name: "CAMouflage"
 category: "DFIR"
 difficulty: "Easy"
 platform: "HTB"
 os: "Windows"
 reading_time: 10
-date: "2026-12-23 22:34:10 -05:00"
+date: "2026-12-22 22:34:10 -05:00"
 image: "/assets/images/writeups/camouflage/camouflage.png"
 description: "An in-depth investigation of the CAMouflage sherlock from HackTheBox (HTB)"
 
 #stuff
-summary: "A newly launched campaign has been detected targeting multiple users utilizing cracked applications. We received an alert indicating unusual behavior from one of our user’s laptops and performed an initial triage. Your task is to conduct a deep dive investigation to determine the root cause and extent of the incident."
+summary: "A newly launched campaign has been detected targeting multiple users utilizing cracked applications. We received an alert indicating unusual behavior from one of our userâ€™s laptops and performed an initial triage. Your task is to conduct a deep dive investigation to determine the root cause and extent of the incident."
 
 #stuff
 overview_title: "Blind Analysis"
