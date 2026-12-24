@@ -7,7 +7,7 @@ difficulty: "Easy"
 platform: "HTB"
 os: "Windows"
 reading_time: 10
-date: "2026-12-23 23:35:10 -05:00"
+date: "2026-12-23 23:34:10 -05:00"
 image: "/assets/images/writeups/camouflage/camouflage.png"
 description: "An in-depth investigation of the CAMouflage sherlock from HackTheBox (HTB)"
 
