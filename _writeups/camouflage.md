@@ -7,7 +7,7 @@ difficulty: "Easy"
 platform: "HTB"
 os: "Windows"
 reading_time: 10
-date: "2026-12-22 22:34:10 -05:00"
+date: "2026-12-23 23:35:10 -05:00"
 image: "/assets/images/writeups/camouflage/camouflage.png"
 description: "An in-depth investigation of the CAMouflage sherlock from HackTheBox (HTB)"
 
@@ -78,116 +78,89 @@ cards:
     question: "based on forensic artifacts, at what precise timestamp did the user first execute the cracked app installer?"
     answer: "2025-06-21 18:34:19"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 After looking through the person's browsing history, we see that they tried to install Mastercam x9, we can also see that they downloaded the application if we look in their downloads history. We can go to the prefetch.csv file and look for the execution time of mastercam.
+                 <img src="/assets/images/writeups/camouflage/mastercampf.png" loading="lazy">
 
   card3:
     card_title: "question 02"
     question: "when did the installer process terminate?"
     answer: "2025-06-21 18:36:52"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 For this question, I first thought the answer would be the time that the application finished downloading, but it can be found in the registry/BamDam__Windows_System32_config_SYSTEM.csv file.
+                 <img src="/assets/images/writeups/camouflage/lastexectime.png" loading="lazy">
 
   card4:
     card_title: "question 03"
     question: "what was the first file dropped by the malware post-installation?"
     answer: "mysql.wp5"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 If we look in the files loaded coloumn of mastercam's prefetch file, we can see that it contained multiple wp5 files, and if we sort the contents of mft.csv by ascending time created and filter for the files created around the time that the application was executed. The first created file would be mysql.wp5
+                 <img src="/assets/images/writeups/camouflage/mysqlwp5.png" loading="lazy">
 
   card5:
     card_title: "question 04"
     question: "what is the sha-256 hash of the .cab archive extracted during execution?"
     answer: "35efc15a41cf54a51703711e0b117b1899e4698bed1a4fdae638ebb7a3a190e0"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 If we deobfuscate the wp5.bat file, we will see this code: extrac32 /Y Play.wp5 *.*. Also at exactly the time that extrac32 was executed, 18:34:48, we could see 10+ files being created by checking the mft.csv file. This tells us that Play.wp5 is likely a .cab archive but has a wp5 extension to make it easy to miss. Now we can simply upload that file to virustotal and get the sha-256. Or if we are using Linux, we could run sha256sum path/to/Play.wp5
 
   card6:
     card_title: "question 05"
     question: "what command did the malware use to extract content files from that .cab file?"
     answer: "extrac32 /y play.wp5 *.*"
-    explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
+    terminal_label: "Cmd"
+    terminal_code1: "type deobfuscated_mysql.wp5.bat |findstr /i extrac32"
     terminal_output1: |-
-      Text
+      extrac32 /Y Play.wp5 *.*
 
   card7:
     card_title: "question 06"
     question: "during execution, the malware performed av/edr checks. how many security product-related strings did it search for in memory or processes?"
     answer: "6"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 If we look at my deobfuscated code above, we can go to the line where this happened and count the number of items searched for.
 
   card8:
     card_title: "question 07"
     question: "after the batch file was executed, what was the name of the process that ran?"
     answer: "moscow.com"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 At the end of the batch file, we can see the command start moscow.com k.a3x. This command runs moscow.com and passes k.a3x as a parameter/argument.
 
   card9:
     card_title: "question 08"
     question: "what is the original name for that process?"
     answer: "autoit3.exe"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 If we upload moscow.com in virustotal, we can see its other name.
+                 <img src="/assets/images/writeups/camouflage/autoit3.png" loading="lazy"> 
 
   card10:
     card_title: "question 09"
     question: "what is the sha-256 hash of the file loaded by the above identified process?"
     answer: "2b3d1561b9ae7fa2bd3f09dee28a327b5647a908113945cd2a943134822d18d0"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
+                 The log files given to us did not include the k.ax3 file. But if we look in the batch file, we can see that it was created by going to the 448887 directory and running the command `copy /b ..\Runner.wp5 + ..\Art.wp5 + ..\Gba.wp5 + ..\Romania.wp5 + ..\Refugees.wp5 + ..\Authorization.wp5 + ..\Lock.wp5 K.a3x`. So If we do the same thing we should end up with the same file. Then we can either upload that new file into virustotal as previously done. If using Linux, you could also try running the command sha256sum path/to/k.a3x.
 
   card11:
     card_title: "question 10"
     question: "what is the c2 domain name address contacted by the malware?"
     answer: "crowfza.xyz"
     explanation: |
-                 Text
-    terminal_title: "Text"
-    terminal_code1: "Text"
-    terminal_output1: |-
-      Text
-
+                 If we upload k.a3x in virustotal and go to the community tab, we can see a comment by noobbot that tells us the C2 domain. We can verify that by running moscow.com k.a3x in a sandbox and look through the network logs for any domains contacted.
   
 #stuff
 notes:
   - |
-    Text
+    T1036 – Masquerading: An attacker disguises malicious files or processes as legitimate software to avoid detection.
+  - |
+    T1059.003 – Windows Command Shell: Execution of malicious commands through Windows batch files or the command prompt.
+  - |
+    T1027 – Obfuscated Files or Information: An attacker obfuscates malicious code to make analysis and detection more difficult.
+  - |
+    T1057 – Process Discovery: An attacker or malware enumerates running processes to identify applications and security products.
+  - |
+    T1204.002 – Malicious File: A victim executes a malicious file disguised as legitimate software.
 
 #stuff
 configure:
