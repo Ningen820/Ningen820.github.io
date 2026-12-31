@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "Brutus — HTB Sherlock Writeup"
+title: "Brutus â€” HTB Sherlock Writeup"
 name: "Brutus"
 category: "DFIR"
 difficulty: "Very Easy"
@@ -137,7 +137,7 @@ cards:
 #stuff
 notes:
   - |
-    T1110.001 – Password Guessing: An attacker uses automated tools to brute-force different password combinations to gain access to a target account.
+    T1110.001 â€“ Password Guessing: An attacker uses automated tools to brute-force different password combinations to gain access to a target account.
 
 #stuff
 configure:

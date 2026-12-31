@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "Campfire-2 — HTB Sherlock Writeup"
+title: "Campfire-2 â€” HTB Sherlock Writeup"
 name: "Campfire-2"
 category: "DFIR"
 difficulty: "Very Easy"

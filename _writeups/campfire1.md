@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "Campfire-1 — HTB Sherlock Writeup"
+title: "Campfire-1 â€” HTB Sherlock Writeup"
 name: "Campfire-1"
 category: "DFIR"
 difficulty: "Very Easy"
@@ -89,9 +89,9 @@ notes:
   - |
     Windows Security Event ID 4771: Kerberos Pre-Authentication Failed. Records failed Kerberos pre-authentication attempts.
   - |
-    T1558.003 – Kerberoasting: An attacker requests service tickets to crack service account passwords offline.
+    T1558.003 â€“ Kerberoasting: An attacker requests service tickets to crack service account passwords offline.
   - |
-    T1087.002 – Domain Account Discovery: An attacker enumerates domain accounts to identify potential targets.
+    T1087.002 â€“ Domain Account Discovery: An attacker enumerates domain accounts to identify potential targets.
 
 
 #stuff

@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "Unit42 — HTB Sherlock Writeup"
+title: "Unit42 â€” HTB Sherlock Writeup"
 name: "Unit42"
 category: "DFIR"
 difficulty: "Very Easy"
@@ -101,9 +101,9 @@ notes:
   - |
     Sysmon Event ID 22: DNS Query. Includes the process querying the domain, target domain name, and the IP addresses it resolves to.
   - |
-    T1070.006 – Timestomp: An attacker changes file timestamps to make malicious files appear older and avoid detection.
+    T1070.006 â€“ Timestomp: An attacker changes file timestamps to make malicious files appear older and avoid detection.
   - |
-    T1053.005 – Scheduled Task: An attacker uses Windows scheduled tasks to maintain persistence or execute malicious programs.
+    T1053.005 â€“ Scheduled Task: An attacker uses Windows scheduled tasks to maintain persistence or execute malicious programs.
 
 ---
 {% include writeup-data.html %}

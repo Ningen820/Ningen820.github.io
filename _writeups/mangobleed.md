@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "MangoBleed — HTB Sherlock Writeup"
+title: "MangoBleed â€” HTB Sherlock Writeup"
 name: "MangoBleed"
 category: "DFIR"
 difficulty: "Very Easy"
@@ -134,9 +134,9 @@ cards:
 #stuff
 notes:
   - |
-    T1110.001 – Password Guessing: An attacker uses automated tools to brute-force different password combinations to gain access to a target account.
+    T1110.001 â€“ Password Guessing: An attacker uses automated tools to brute-force different password combinations to gain access to a target account.
   - |
-    CVE-2025-14847 – MongoBleed: A vulnerability in MongoDB that allows attackers to access sensitive memory data
+    CVE-2025-14847 â€“ MongoBleed: A vulnerability in MongoDB that allows attackers to access sensitive memory data
 
 #stuff
 configure:
