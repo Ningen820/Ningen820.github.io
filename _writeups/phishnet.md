@@ -12,8 +12,7 @@ image: "/assets/images/writeups/phishnet/phishnet.png"
 description: "An in-depth investigation of the PhishNet sherlock from HackTheBox (HTB)"
 
 #stuff
-summary: |
-         An accounting team receives an urgent payment request from a known vendor. The email appears legitimate but contains a suspicious link and a .zip attachment hiding malware. Your task is to analyze the email headers and uncover the attacker's scheme.
+summary: "An accounting team receives an urgent payment request from a known vendor. The email appears legitimate but contains a suspicious link and a .zip attachment hiding malware. Your task is to analyze the email headers and uncover the attacker's scheme."
 
 #stuff
 
