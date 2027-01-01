@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "Smoke and Mirrors â€” HTB Sherlock Writeup"
+title: "Smoke and Mirrors — HTB Sherlock Writeup"
 name: "Smoke and Mirrors"
 category: "DFIR"
 difficulty: "Very Easy"
@@ -73,25 +73,25 @@ cards:
 #stuff
 notes:
   - |
-    Sysmon Event ID 12 â€“ Registry Object Added or Deleted: Records the creation and deletion of registry keys and values.
+    Sysmon Event ID 12 – Registry Object Added or Deleted: Records the creation and deletion of registry keys and values.
   - |
-    Sysmon Event ID 13 â€“ Registry Value Set: Records modifications to registry values, including the registry key, value name, and written data.
+    Sysmon Event ID 13 – Registry Value Set: Records modifications to registry values, including the registry key, value name, and written data.
   - |
-    Sysmon Event ID 14 â€“ Registry Key or Value Renamed: Records registry key and value renaming activity, including the old and new names.
+    Sysmon Event ID 14 – Registry Key or Value Renamed: Records registry key and value renaming activity, including the old and new names.
   - |
-    T1562 â€“ Impair Defenses: An attacker disables, modifies, or interferes with security tools and system defenses to avoid detection.
+    T1562 – Impair Defenses: An attacker disables, modifies, or interferes with security tools and system defenses to avoid detection.
   - |
-    T1112 â€“ Modify Registry: An attacker modifies the Windows Registry to establish persistence, change system configurations, or weaken security settings.
+    T1112 – Modify Registry: An attacker modifies the Windows Registry to establish persistence, change system configurations, or weaken security settings.
   - |
-    T1059 â€“ Command and Scripting Interpreter: An attacker uses command-line interfaces or scripting languages, such as PowerShell, CMD, or Bash, to execute commands and malicious code.
+    T1059 – Command and Scripting Interpreter: An attacker uses command-line interfaces or scripting languages, such as PowerShell, CMD, or Bash, to execute commands and malicious code.
   - |
-    T1070 â€“ Indicator Removal: An attacker deletes or modifies artifacts, such as logs, timestamps, or files, to hide malicious activity and avoid detection.
+    T1070 – Indicator Removal: An attacker deletes or modifies artifacts, such as logs, timestamps, or files, to hide malicious activity and avoid detection.
 
   - |
-    Event ID 4103 â€“ Module Logging: Records PowerShell pipeline execution details, including commands, cmdlets, parameters, and module activity. Useful for identifying commands executed through PowerShell.
+    Event ID 4103 – Module Logging: Records PowerShell pipeline execution details, including commands, cmdlets, parameters, and module activity. Useful for identifying commands executed through PowerShell.
 
   - |
-    Event ID 4104 â€“ Script Block Logging: Records the contents of PowerShell script blocks as they are processed. Useful for identifying suspicious scripts, encoded commands, and potentially malicious PowerShell activity.
+    Event ID 4104 – Script Block Logging: Records the contents of PowerShell script blocks as they are processed. Useful for identifying suspicious scripts, encoded commands, and potentially malicious PowerShell activity.
 
 #stuff
 configure:

@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "SmartyPants â€” HTB Sherlock Writeup"
+title: "SmartyPants — HTB Sherlock Writeup"
 name: "SmartyPants"
 category: "DFIR"
 difficulty: "Very Easy"
@@ -20,7 +20,7 @@ overview:
   - |
     Extracting the zip gave us a folder with many event log files. I used Evtxecmd.exe and also TimelineExplorer.exe for my analysis (both are in my path). After running the command `evtxecmd.exe -d logs --csv outputs --csvf events.csv`, I opened the events.csv file using TimelineExplorer. 
   - |
-    Since the sherlock's description itself said that SmartScreen logs will be important, I mostly focused on them. I did that by filtering for SmartScreen in the provider coloumn. The important things I saw were winrar.exe, everything.exe, shredder.exe, megasync.exe, and two document files that looked important based on their names. The timeframe of these things were between 2025-01-24 10:17:14 â€” 2025-01-24 10:27:09. Then I proceeded to filter for events that happened during those minutes to see if I could find any extra context
+    Since the sherlock's description itself said that SmartScreen logs will be important, I mostly focused on them. I did that by filtering for SmartScreen in the provider coloumn. The important things I saw were winrar.exe, everything.exe, shredder.exe, megasync.exe, and two document files that looked important based on their names. The timeframe of these things were between 2025-01-24 10:17:14 — 2025-01-24 10:27:09. Then I proceeded to filter for events that happened during those minutes to see if I could find any extra context
 
 #stuff
 side_notes:
@@ -114,17 +114,17 @@ notes:
   - |
     RDP RemoteConnectionManager Event ID 1149: Remote Desktop Authentication Succeeded. Typically contains the authenticated username, domain, and source network address.
   - |
-    T1021.001 â€“ Remote Desktop Protocol: An attacker uses RDP to remotely access a compromised Windows machine.
+    T1021.001 – Remote Desktop Protocol: An attacker uses RDP to remotely access a compromised Windows machine.
   - |
-    T1105 â€“ Ingress Tool Transfer: An attacker transfers tools or files into a compromised system.
+    T1105 – Ingress Tool Transfer: An attacker transfers tools or files into a compromised system.
   - |
-    T1083 â€“ File and Directory Discovery: An attacker searches the filesystem to locate important files and directories.
+    T1083 – File and Directory Discovery: An attacker searches the filesystem to locate important files and directories.
   - |
-    T1567.002 â€“ Exfiltration to Cloud Storage: An attacker uses cloud storage services to exfiltrate stolen data.
+    T1567.002 – Exfiltration to Cloud Storage: An attacker uses cloud storage services to exfiltrate stolen data.
   - |
-    T1485 â€“ Data Destruction: An attacker destroys data to make it unrecoverable.
+    T1485 – Data Destruction: An attacker destroys data to make it unrecoverable.
   - |
-    T1070.001 â€“ Clear Windows Event Logs: An attacker clears Windows event logs to remove evidence of malicious activity.
+    T1070.001 – Clear Windows Event Logs: An attacker clears Windows event logs to remove evidence of malicious activity.
 
 #stuff
 configure:

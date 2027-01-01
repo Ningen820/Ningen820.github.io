@@ -1,6 +1,6 @@
 ---
 layout: writeup
-title: "PhishNet â€” HTB Sherlock Writeup"
+title: "PhishNet — HTB Sherlock Writeup"
 name: "PhishNet"
 category: "SOC"
 difficulty: "Very Easy"
@@ -226,7 +226,7 @@ cards:
     terminal_title: "Base64"
     terminal_code1: "echo 'UEsDBBQAAAAIABh/WloXPY4qcxITALvMGQAYAAAAaW52b2ljZV9kb2N1bWVudC5wZGYuYmF0zL3ZzuzIsR18LQN+h62DPujWX0e7' |base64 -d"
     terminal_output1: |-
-      PZZ=ï¿½*sï¿½ï¿½invoice_document.pdf.batÌ½ï¿½ï¿½ï¿½È±|-~ï¿½ï¿½ï¿½>ï¿½ï¿½_Gï¿½
+      PZZ=�*s��invoice_document.pdf.bat̽���ȱ|-~���>��_G�
     explanation3: "The output tells us the file name (invoice_document.pdf.bat)"
 
   card12:
@@ -239,9 +239,9 @@ cards:
 #stuff
 notes:
   - |
-    T1566.001 â€“ Spearphishing Attachment: Delivery of a malicious file through an email-based phishing attack.
+    T1566.001 – Spearphishing Attachment: Delivery of a malicious file through an email-based phishing attack.
   - |
-    T1204.002 â€“ Malicious File: A victim executes a malicious file disguised as a legitimate invoice.
+    T1204.002 – Malicious File: A victim executes a malicious file disguised as a legitimate invoice.
 
 #stuff
 configure:
